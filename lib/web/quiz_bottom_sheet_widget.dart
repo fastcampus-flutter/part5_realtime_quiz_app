@@ -16,7 +16,7 @@ class _QuizBottomSheetWidgetState extends State<QuizBottomSheetWidget> {
 
   TextEditingController titleTextEditingController = TextEditingController();
 
-  addOption() {
+  void addOption() {
     problemItems.add(
       ProblemManager(
         index: problemItems.length,
@@ -26,7 +26,7 @@ class _QuizBottomSheetWidgetState extends State<QuizBottomSheetWidget> {
     setState(() {});
   }
 
-  removeOption(int index) {
+  void removeOption(int index) {
     problemItems.removeAt(index);
     setState(() {});
   }

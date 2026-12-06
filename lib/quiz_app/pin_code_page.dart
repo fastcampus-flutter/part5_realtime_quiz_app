@@ -21,7 +21,7 @@ class _PinCodePageState extends State<PinCodePage> {
 
   final codeItems = [];
 
-  signInAnonymously() {
+  void signInAnonymously() {
     auth.signInAnonymously().then((value) {
       uid = value.user?.uid;
     });
@@ -124,7 +124,7 @@ class _PinCodePageState extends State<PinCodePage> {
                   String pinCode = pinTextEditingController.text.trim();
                   final result = await findPinCode(pinCode);
                   if (result) {
-                    print("코드가 존재함");
+                    debugPrint("코드가 존재함");
                     if (context.mounted) {
                       Navigator.of(context).push(
                         MaterialPageRoute(

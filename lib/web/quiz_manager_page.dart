@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
@@ -25,7 +24,7 @@ class _QuizManagerPageState extends State<QuizManagerPage> {
   List<Quiz> quizList = [];
 
   // 익명 로그인 정보
-  signInAnonymously() {
+  void signInAnonymously() {
     FirebaseAuth.instance.signInAnonymously().then((value) {
       setState(() {
         uid = value.user?.uid ?? "";
@@ -33,7 +32,7 @@ class _QuizManagerPageState extends State<QuizManagerPage> {
     });
   }
 
-  generateQuiz() async {
+  Future<void> generateQuiz() async {
     if (quizItems.isEmpty) {
       return;
     }
@@ -78,7 +77,7 @@ class _QuizManagerPageState extends State<QuizManagerPage> {
   }
 
   // StreamSubscription? streamSubscription;
-  streamQuizzes() {
+  void streamQuizzes() {
     database?.ref("quiz").onValue.listen((event) {
       final data = event.snapshot.children;
       quizList.clear();
@@ -95,7 +94,7 @@ class _QuizManagerPageState extends State<QuizManagerPage> {
     });
   }
 
-  startQuiz(Quiz item) async {
+  Future<void> startQuiz(Quiz item) async {
     final ref =
         await database?.ref("quiz_state/${item.quizDetailRef}/state").get();
     final currentState = ref?.value as bool;
@@ -121,7 +120,7 @@ class _QuizManagerPageState extends State<QuizManagerPage> {
         nowDatetime = endTime;
       }
 
-      if (context.mounted) {
+      if (mounted) {
         showDialog(
           context: context,
           builder: (context) => AlertDialog(

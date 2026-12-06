@@ -36,7 +36,7 @@ class _QuizPageState extends State<QuizPage> {
   bool isDone = false;
   List<String> quizResult = [];
 
-  fetchQuizInformations() {
+  void fetchQuizInformations() {
     quizStateRef = database?.ref("$quizStatePath/${widget.quizRef}");
     final quizDetailRef = database?.ref("$quizDetailPath/${widget.quizRef}");
     quizDetailRef?.get().then((value) {
@@ -160,7 +160,7 @@ class _QuizPageState extends State<QuizPage> {
                     stream: quizStateRef?.child("state").onValue,
                     builder: (context, AsyncSnapshot<DatabaseEvent> snapshot) {
                       if (snapshot.hasData) {
-                        print(snapshot.data?.snapshot.value);
+                        debugPrint("${snapshot.data?.snapshot.value}");
                         final state = snapshot.data?.snapshot.value as bool;
                         return Center(
                           child: Column(
@@ -285,7 +285,6 @@ class _ProblemSolveWidget extends StatefulWidget {
   final int index;
 
   const _ProblemSolveWidget({
-    super.key,
     required this.index,
     required this.ref,
     required this.problems,
@@ -314,7 +313,7 @@ class _ProblemSolveWidgetState extends State<_ProblemSolveWidget> {
     super.dispose();
   }
 
-  refresh() {
+  void refresh() {
     if (mounted) {
       setState(() {});
     }
@@ -378,7 +377,7 @@ class _ProblemSolveWidgetState extends State<_ProblemSolveWidget> {
                         final item = widget.problems.options?[index];
                         return GestureDetector(
                           onTap: () async {
-                            final result = await widget.ref
+                            await widget.ref
                                 .child("solve/${widget.index}")
                                 .push()
                                 .set(
@@ -410,7 +409,7 @@ class _ProblemSolveWidgetState extends State<_ProblemSolveWidget> {
                                   ),
                                 ),
                                 Text(
-                                  "${item}",
+                                  "$item",
                                   style: const TextStyle(fontSize: 24),
                                 )
                               ],

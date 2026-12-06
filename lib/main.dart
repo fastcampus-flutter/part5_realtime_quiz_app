@@ -28,7 +28,7 @@ void main() async {
       baseUrl = "127.0.0.1";
     }
   } catch (e) {
-    print("${e.toString()}");
+    debugPrint(e.toString());
   }
 
   database = FirebaseDatabase.instanceFor(

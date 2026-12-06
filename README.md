@@ -1,4 +1,12 @@
 # fastcampus_realtime_quiz_app
+
+## 개발 환경
+- **Flutter**: `3.50.1` (Stable)
+- **Dart**: `3.14.0` (`sdk: ^3.14.0`)
+
+## 업데이트 내역
+- **2026-12-06**: Flutter 3.50.1 / Dart 3.14.0 SDK 및 Firebase 주요 패키지 최신화, Android(Gradle 9.5.0 / AGP 9.3.1 / Kotlin 2.4.20) 및 iOS(15.0+) 플랫폼 설정 업데이트. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참고하세요.
+
 # 변경사항 
 ## 2025-05-31
 - 의존성 업데이트
